@@ -10,20 +10,19 @@ import com.google.gson.JsonParser;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeParseException;
-import java.util.Scanner;
 import java.util.ArrayList;
 
 public class Main {
     private final static String[] locations = {"Hillenbrand", "Earhart", "Wiley", "Windsor", "Ford"};
     public static void main(String[] args) {
         //I'm using scanner so that you do not need an updated JDK to run the program
-        try (Scanner scanner = new Scanner(System.in)) {
-            System.out.println("Date: (format: YYYY-MM-DD) (Leave blank for today)");
-            String dateInput = scanner.nextLine();
-            System.out.println("Time: (format: HH:MM (Use Military Time)) (Leave blank for now)");
-            String timeInput = scanner.nextLine();
-            System.out.println("What item would you like to search for? (Leave blank to show everything)");
-            String keyword = scanner.nextLine().toLowerCase();
+        try {
+            //System.out.println("Date: (format: YYYY-MM-DD) (Leave blank for today)");
+            String dateInput = System.getenv("APP_DATE");
+            //System.out.println("Time: (format: HH:MM (Use Military Time)) (Leave blank for now)");
+            String timeInput = System.getenv("APP_TIME");
+            //System.out.println("What item would you like to search for? (Leave blank to show everything)");
+            String keyword = System.getenv("APP_KEYWORD").toLowerCase();
             LocalDate date;
             LocalTime time;
             //Today should be the default date
