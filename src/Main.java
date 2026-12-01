@@ -22,21 +22,25 @@ public class Main {
             //System.out.println("Time: (format: HH:MM (Use Military Time)) (Leave blank for now)");
             String timeInput = System.getenv("APP_TIME");
             //System.out.println("What item would you like to search for? (Leave blank to show everything)");
-            String keyword = System.getenv("APP_KEYWORD").toLowerCase();
+            String keyword = System.getenv("APP_KEYWORD");
             LocalDate date;
             LocalTime time;
             //Today should be the default date
-            if (dateInput.isBlank()) {
+            if (dateInput == null || dateInput.isBlank()) {
                 date = LocalDate.now();
             } else {
-                date = LocalDate.parse(dateInput);
+                date = LocalDate.parse(dateInput.trim());
             }
             //Now should be the default time
-            if (timeInput.isBlank()) {
+            if (timeInput == null || timeInput.isBlank()) {
                 time = LocalTime.now();
             } else {
-                time = LocalTime.parse(timeInput);
+                time = LocalTime.parse(timeInput.trim());
             }
+            if (keyword == null) {
+                keyword = "";
+            }
+            keyword = keyword.trim().toLowerCase();
             HttpClient client = HttpClient.newHttpClient();
             for (String location : locations) {
                 HttpRequest request = HttpRequest.newBuilder()
