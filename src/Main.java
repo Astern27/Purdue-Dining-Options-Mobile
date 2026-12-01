@@ -65,6 +65,7 @@ public class Main {
             System.out.println("URI Syntax Error: " + e.getMessage());
         } catch (DateTimeParseException e) {
             System.out.println("Could not parse date/time. Use the correct format");
+            System.out.println(e.getMessage());
         }
     }
 
